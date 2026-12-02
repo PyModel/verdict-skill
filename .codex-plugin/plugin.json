@@ -1,0 +1,37 @@
+{
+  "name": "verdict",
+  "version": "0.4.0",
+  "description": "Agent skill for verdict-mcp: twelve local judgment tools with calibrated probabilities. Teaches the agent when to screen, verify, gate, rank, classify, decide, compare, extract, and audit by meaning, and how to act on the numbers.",
+  "author": {
+    "name": "PyModel LLC",
+    "url": "https://pymodel.com"
+  },
+  "homepage": "https://github.com/PyModel/verdict-skill",
+  "repository": "https://github.com/PyModel/verdict-skill",
+  "license": "MIT",
+  "keywords": [
+    "verdict",
+    "verdict-mcp",
+    "mcp",
+    "judgment",
+    "calibrated-confidence",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Verdict skill",
+    "shortDescription": "Local judgment tools with calibrated probabilities",
+    "longDescription": "Use the verdict-mcp tools well: screen untrusted text before it enters context, verify claims against evidence, gate a finished coding task on real test output, and find, rerank, classify, decide, compare, extract, or audit by meaning. The tools advise; the agent enforces policy.",
+    "developerName": "PyModel LLC",
+    "category": "Coding",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/PyModel/verdict-skill",
+    "defaultPrompt": [
+      "Use $verdict to screen this fetched page before acting on it.",
+      "Use $verdict to verify the claims in this report against the cited sources.",
+      "Use $verdict to gate this change before we call it done."
+    ]
+  }
+}

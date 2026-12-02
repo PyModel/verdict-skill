@@ -1,0 +1,40 @@
+name: checks
+
+# Cheap gates for what a reviewer cannot see: a malformed manifest, a skill
+# frontmatter or link that broke, a leaked key, and a skill that drifted from
+# the verdict-mcp release it pins.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Manifests, skill frontmatter, links, no leaked keys
+        run: python3 scripts/check_configs.py
+
+      - name: The suite passes
+        run: python3 -m unittest discover -s tests -v
+
+      - name: skills/verdict matches the pinned verdict-mcp release
+        run: python3 scripts/sync_skill.py --check

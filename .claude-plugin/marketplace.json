@@ -1,0 +1,24 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "verdict",
+  "description": "The Verdict skill: when and how an agent uses the verdict-mcp judgment tools.",
+  "owner": {
+    "name": "PyModel LLC",
+    "url": "https://pymodel.com"
+  },
+  "plugins": [
+    {
+      "name": "verdict",
+      "description": "Teaches Claude when to call each verdict-mcp tool, how to read calibrated probabilities, and when exact code beats a judgment.",
+      "source": "./",
+      "category": "development",
+      "keywords": [
+        "verdict",
+        "verdict-mcp",
+        "mcp",
+        "judgment",
+        "calibrated-confidence"
+      ]
+    }
+  ]
+}
