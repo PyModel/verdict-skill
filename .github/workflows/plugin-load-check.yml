@@ -69,7 +69,8 @@ jobs:
           agy plugin validate "$GITHUB_WORKSPACE"
           agy plugin install "$GITHUB_WORKSPACE"
           agy plugin list | tee "$RUNNER_TEMP/plugins.txt"
-          grep -q '"verdict"' "$RUNNER_TEMP/plugins.txt" || {
+          # agy 1.5.21 lists "- verdict (enabled, 0.4.0)"; older builds printed JSON with "verdict"
+          grep -Eq '^- verdict \(enabled|"verdict"' "$RUNNER_TEMP/plugins.txt" || {
             echo "::error::Antigravity CLI did not install the plugin"; exit 1; }
           found=$(find "$HOME/.gemini" -path "*/plugins/verdict/skills/verdict/SKILL.md" | head -1)
           grep -q "^name: verdict$" "$found" 2>/dev/null || {
